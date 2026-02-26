@@ -10,10 +10,6 @@ Content-Type: application/json
   "description": "Научиться тестировать API в IDEA"
 }
 
-### Получить все задачи (GET)
-GET http://localhost:8080/api/tasks
-Accept: application/json
-
 ### Создать новую задачу (POST)
 POST http://localhost:8080/api/tasks
 Content-Type: application/json
@@ -30,9 +26,21 @@ Content-Type: application/json
   "description": "Научиться менять статус"
 }
 
+### Получить все задачи (GET)
+GET http://localhost:8080/api/tasks
+Accept: application/json
 
 ### Отметить задачу как выполненную (PUT)
 PUT http://localhost:8080/api/tasks/1/done
 
+### Отметить задачу как выполненную (PUT)
+PUT http://localhost:8080/api/tasks/2/done
+
+### Отметить задачу как выполненную (PUT)
+PUT http://localhost:8080/api/tasks/3/done
+
 ### Удалить задачу (DELETE)
 DELETE http://localhost:8080/api/tasks/1
+
+### Поиск по описанию задачи
+GET http://localhost:8080/api/tasks/search?query=задачу

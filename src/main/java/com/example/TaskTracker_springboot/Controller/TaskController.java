@@ -1,5 +1,6 @@
 package com.example.TaskTracker_springboot.Controller;
 import com.example.TaskTracker_springboot.model.Task;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,6 +49,17 @@ public class TaskController {
         if (task==null){
             throw new RuntimeException("Задача не найдена");
         }
+
+    }
+    @GetMapping("/search")
+    public List<Task> searchTasks(@RequestParam("query") String query) {
+        List<Task> result = new ArrayList<>();
+        for (Task task:tasks.values()){
+            if (task.getDescription().toLowerCase().contains(query.toLowerCase())){
+                result.add(task);
+            }
+        }
+        return result;
 
     }
 
